@@ -7,6 +7,7 @@ import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import BeyondWork from "./components/BeyondWork";
 
 function App() {
   const [darkMode, setDarkMode] = useState(true);
@@ -15,7 +16,7 @@ function App() {
   const [showTop, setShowTop] = useState(false);
 
   const sections = useMemo(
-    () => ['home', 'about', 'projects', 'skills', 'experience', 'contact'],
+    () => ['home', 'about', 'projects', 'experience', 'skills', 'BeyondWork', 'contact'],
     []
   );
 
@@ -66,10 +67,12 @@ function App() {
       <Hero darkMode={darkMode} scrollToSection={scrollToSection} />
       <About darkMode={darkMode} />
       <Projects darkMode={darkMode} />
-      <Skills darkMode={darkMode} />
       <Experience darkMode={darkMode} />
+      <Skills darkMode={darkMode} />
+      <BeyondWork darkMode={darkMode} />
       <Contact darkMode={darkMode} />
       <Footer darkMode={darkMode} />
+
 
       {/* Back to top */}
       <button

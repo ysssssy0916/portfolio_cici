@@ -12,11 +12,19 @@ export default function Navigation({ darkMode, setDarkMode, activeSection, scrol
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const items = ['Home', 'About', 'Projects', 'Skills', 'Experience', 'Contact'];
+  // ✅ Map labels -> section ids (fixes "Beyond Work")
+  const items = [
+    { label: 'Home', id: 'home' },
+    { label: 'About', id: 'about' },
+    { label: 'Projects', id: 'projects' },
+    { label: 'Experience', id: 'experience' },
+    { label: 'Skills', id: 'skills' },
+    { label: 'Beyond Work', id: 'beyond' },
+    { label: 'Contact', id: 'contact' },
+  ];
 
   const NavButton = ({ item, onClick }) => {
-    const id = item.toLowerCase();
-    const isActive = activeSection === id;
+    const isActive = activeSection === item.id;
 
     return (
       <button
@@ -31,7 +39,7 @@ export default function Navigation({ darkMode, setDarkMode, activeSection, scrol
             : 'text-zinc-600 hover:text-zinc-900'
         }`}
       >
-        {item}
+        {item.label}
         <span
           className={`absolute left-0 -bottom-1 h-0.5 transition-all duration-300 ${
             isActive ? 'w-full' : 'w-0'
@@ -56,22 +64,14 @@ export default function Navigation({ darkMode, setDarkMode, activeSection, scrol
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        <button
-          onClick={() => scrollToSection('home')}
-          className="text-2xl font-bold"
-          aria-label="Go to Home"
-        >
+        <button onClick={() => scrollToSection('home')} className="text-2xl font-bold" aria-label="Go to Home">
           <span className={darkMode ? 'text-amber-200' : 'text-amber-600'}>SY</span>
         </button>
 
         {/* desktop */}
         <div className="hidden md:flex space-x-8">
           {items.map((item) => (
-            <NavButton
-              key={item}
-              item={item}
-              onClick={() => scrollToSection(item.toLowerCase())}
-            />
+            <NavButton key={item.id} item={item} onClick={() => scrollToSection(item.id)} />
           ))}
         </div>
 
@@ -100,21 +100,17 @@ export default function Navigation({ darkMode, setDarkMode, activeSection, scrol
       </div>
 
       {/* mobile dropdown */}
-      <div
-        className={`md:hidden overflow-hidden transition-all duration-300 ${
-          open ? 'max-h-96' : 'max-h-0'
-        }`}
-      >
+      <div className={`md:hidden overflow-hidden transition-all duration-300 ${open ? 'max-h-96' : 'max-h-0'}`}>
         <div className={`px-6 pb-4 flex flex-col gap-3 ${darkMode ? 'text-white' : 'text-zinc-900'}`}>
           {items.map((item) => (
             <button
-              key={item}
+              key={item.id}
               onClick={() => {
-                scrollToSection(item.toLowerCase());
+                scrollToSection(item.id);
                 setOpen(false);
               }}
               className={`text-left text-base py-2 ${
-                activeSection === item.toLowerCase()
+                activeSection === item.id
                   ? darkMode
                     ? 'text-amber-200'
                     : 'text-amber-600'
@@ -123,7 +119,7 @@ export default function Navigation({ darkMode, setDarkMode, activeSection, scrol
                   : 'text-zinc-700'
               }`}
             >
-              {item}
+              {item.label}
             </button>
           ))}
         </div>

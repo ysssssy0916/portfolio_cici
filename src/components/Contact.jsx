@@ -95,13 +95,13 @@ export default function Contact({ darkMode }) {
         </div>
 
         <div className="flex flex-col lg:flex-row gap-4 justify-center items-stretch mb-10">
-          <a
+          {/* <a
             href={`mailto:${email}`}
             className={`flex items-center justify-center gap-2 px-6 py-4 rounded-full text-lg font-semibold transition-all ${colors.btnPrimary}`}
           >
             <Mail size={18} />
             Email Me
-          </a>
+          </a> */}
 
           <button
             onClick={handleCopy}
@@ -131,97 +131,9 @@ export default function Contact({ darkMode }) {
             Schedule 15-min Chat
           </a>
         </div>
-
-        <div className={`border rounded-2xl p-6 md:p-8 ${colors.panel}`}>
-          <div className="flex items-start justify-between gap-4 mb-4">
-            <div>
-              <h3 className={`text-2xl font-bold ${darkMode ? 'text-white' : 'text-zinc-900'}`}>
-                Send a message
-              </h3>
-              <p className={`text-sm mt-1 ${colors.muted}`}>Short is perfect. I’ll reply as soon as I can.</p>
-            </div>
-
-            {sent && (
-              <div className={`flex items-center gap-2 text-sm font-semibold ${colors.title}`}>
-                <CheckCircle2 size={18} />
-                Sent ✓
-              </div>
-            )}
-          </div>
-
-          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* Honeypot */}
-            <input
-              value={form.website}
-              onChange={(e) => setForm((p) => ({ ...p, website: e.target.value }))}
-              className="hidden"
-              tabIndex={-1}
-              autoComplete="off"
-            />
-
-            <div className="md:col-span-1">
-              <label className={`block text-sm font-medium mb-1 ${colors.muted}`}>Name</label>
-              <input
-                value={form.name}
-                onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
-                className={`w-full rounded-xl px-4 py-3 border outline-none ${
-                  darkMode
-                    ? 'bg-zinc-900/60 border-zinc-700 text-white focus:border-amber-200'
-                    : 'bg-white border-zinc-300 text-zinc-900 focus:border-amber-600'
-                }`}
-                placeholder="Your name"
-              />
-              {errors.name && <div className="text-sm text-red-400 mt-1">{errors.name}</div>}
-            </div>
-
-            <div className="md:col-span-1">
-              <label className={`block text-sm font-medium mb-1 ${colors.muted}`}>Email</label>
-              <input
-                value={form.fromEmail}
-                onChange={(e) => setForm((p) => ({ ...p, fromEmail: e.target.value }))}
-                className={`w-full rounded-xl px-4 py-3 border outline-none ${
-                  darkMode
-                    ? 'bg-zinc-900/60 border-zinc-700 text-white focus:border-amber-200'
-                    : 'bg-white border-zinc-300 text-zinc-900 focus:border-amber-600'
-                }`}
-                placeholder="you@email.com"
-              />
-              {errors.fromEmail && <div className="text-sm text-red-400 mt-1">{errors.fromEmail}</div>}
-            </div>
-
-            <div className="md:col-span-2">
-              <label className={`block text-sm font-medium mb-1 ${colors.muted}`}>Message</label>
-              <textarea
-                value={form.message}
-                onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))}
-                rows={5}
-                className={`w-full rounded-xl px-4 py-3 border outline-none resize-none ${
-                  darkMode
-                    ? 'bg-zinc-900/60 border-zinc-700 text-white focus:border-amber-200'
-                    : 'bg-white border-zinc-300 text-zinc-900 focus:border-amber-600'
-                }`}
-                placeholder="What would you like to chat about?"
-              />
-              {errors.message && <div className="text-sm text-red-400 mt-1">{errors.message}</div>}
-            </div>
-
-            <div className="md:col-span-2 flex flex-col sm:flex-row gap-3 justify-between items-start sm:items-center">
-              <div className={`text-sm ${colors.muted}`}>This message will be sent directly to my inbox.</div>
-
-              <button
-                type="submit"
-                disabled={submitting}
-                className={`px-6 py-3 rounded-full text-lg font-semibold transition-all ${
-                  submitting ? 'opacity-70 cursor-not-allowed' : ''
-                } ${colors.btnPrimary}`}
-              >
-                {submitting ? 'Sending…' : 'Send Message'}
-              </button>
-            </div>
-          </form>
+        <div className={`text-sm text-center mt-8 ${colors.muted}`}>
+          Happy to Connect! :)
         </div>
-
-        <div className={`text-sm text-center mt-8 ${colors.muted}`}>{email}</div>
       </div>
     </section>
   );

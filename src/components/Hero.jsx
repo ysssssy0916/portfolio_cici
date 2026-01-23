@@ -19,14 +19,10 @@ export default function Hero({ darkMode, scrollToSection }) {
         </p>
         
         <p className={`text-lg mb-12 max-w-2xl mx-auto ${darkMode ? 'text-zinc-400' : 'text-zinc-600'}`}>
-          Building intelligent systems at the intersection of healthcare, robotics, and artificial intelligence
+          University of Waterloo
         </p>
 
         <div className="flex justify-center space-x-6 mb-12">
-          <a href="https://github.com/siyang-yu" target="_blank" rel="noopener noreferrer" 
-             className={`p-3 rounded-full ${darkMode ? 'bg-zinc-800 hover:bg-zinc-700' : 'bg-zinc-100 hover:bg-zinc-200'} transition-colors`}>
-            <Github size={24} />
-          </a>
           <a href="https://linkedin.com/in/siyang-yu04" target="_blank" rel="noopener noreferrer"
              className={`p-3 rounded-full ${darkMode ? 'bg-zinc-800 hover:bg-zinc-700' : 'bg-zinc-100 hover:bg-zinc-200'} transition-colors`}>
             <Linkedin size={24} />
