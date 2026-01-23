@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ExternalLink, X } from 'lucide-react';
 import { projects } from '../data/portfolioData';
 

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Mail, Copy, Download, Calendar, CheckCircle2 } from 'lucide-react';
+import { Copy, Download, Calendar, CheckCircle2 } from 'lucide-react';
 
 export default function Contact({ darkMode }) {
   const email = 's56yu@uwaterloo.ca';
@@ -10,8 +10,8 @@ export default function Contact({ darkMode }) {
   const resumeHref = '/Siyang_Yu_Resume.pdf';
 
   const [copied, setCopied] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [setSubmitting] = useState(false);
+  const [setSent] = useState(false);
 
   const [form, setForm] = useState({ name: '', fromEmail: '', message: '', website: '' });
   const [errors, setErrors] = useState({ name: '', fromEmail: '', message: '' });
@@ -48,38 +48,6 @@ export default function Contact({ darkMode }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     } catch {}
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!validate()) return;
-
-    setSubmitting(true);
-
-    try {
-      const resp = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.fromEmail,
-          message: form.message,
-          website: form.website, // honeypot
-        }),
-      });
-
-      const data = await resp.json().catch(() => ({}));
-      if (!resp.ok) throw new Error(data?.error || 'Failed to send');
-
-      setSent(true);
-      setTimeout(() => setSent(false), 3000);
-      setForm({ name: '', fromEmail: '', message: '', website: '' });
-      setErrors({ name: '', fromEmail: '', message: '' });
-    } catch (err) {
-      alert(err.message || 'Failed to send');
-    } finally {
-      setSubmitting(false);
-    }
   };
 
   return (

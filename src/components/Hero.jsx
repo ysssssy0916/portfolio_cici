@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Linkedin, Mail, ChevronDown } from 'lucide-react';
+import { Linkedin, Mail, ChevronDown } from 'lucide-react';
 
 export default function Hero({ darkMode, scrollToSection }) {
   return (
