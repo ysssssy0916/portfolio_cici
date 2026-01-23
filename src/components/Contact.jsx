@@ -1,80 +1,48 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { Copy, Download, Calendar, CheckCircle2 } from 'lucide-react';
 
 export default function Contact({ darkMode }) {
   const email = 's56yu@uwaterloo.ca';
-
-  const scheduleUrl =
-    'https://outlook.office.com/bookwithme/user/91dae71ca5514319a0927d341b6d7908@uwaterloo.ca/meetingtype/fpOvnWe1hkabVrBUDaEylg2?bookingcode=a640e2ac-a496-4d86-a8ca-d78c5af9e32c&anonymous&ismsaljsauthenabled&ep=mlink';
-
   const resumeHref = '/Siyang_Yu_Resume.pdf';
+  const scheduleUrl =
+    'https://outlook.office.com/bookwithme/user/91dae71ca5514319a0927d341b6d7908@uwaterloo.ca/meetingtype/fpOvnWe1hkabVrBUDaEylg2?bookingcode=a640e2ac-a496-4d86-a8ca-d78c5af9e32c';
 
   const [copied, setCopied] = useState(false);
-  const [setSubmitting] = useState(false);
-  const [setSent] = useState(false);
 
-  const [form, setForm] = useState({ name: '', fromEmail: '', message: '', website: '' });
-  const [errors, setErrors] = useState({ name: '', fromEmail: '', message: '' });
-
-  const colors = useMemo(() => {
-    return {
-      bg: darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50',
-      title: darkMode ? 'text-amber-200' : 'text-amber-600',
-      text: darkMode ? 'text-zinc-300' : 'text-zinc-700',
-      muted: darkMode ? 'text-zinc-400' : 'text-zinc-600',
-      panel: darkMode ? 'bg-zinc-900/40 border-zinc-700' : 'bg-white border-zinc-200',
-      btnPrimary: darkMode
-        ? 'bg-amber-200 text-zinc-900 hover:bg-amber-100'
-        : 'bg-amber-600 text-white hover:bg-amber-700',
-      btnGhost: darkMode
-        ? 'border-zinc-600 text-zinc-200 hover:bg-zinc-800'
-        : 'border-zinc-300 text-zinc-800 hover:bg-zinc-200',
-    };
-  }, [darkMode]);
-
-  const validate = () => {
-    const next = { name: '', fromEmail: '', message: '' };
-    if (!form.name.trim()) next.name = 'Please add your name.';
-    if (!form.fromEmail.trim()) next.fromEmail = 'Please add your email.';
-    else if (!/^\S+@\S+\.\S+$/.test(form.fromEmail.trim())) next.fromEmail = 'Please enter a valid email.';
-    if (!form.message.trim()) next.message = 'Please add a short message.';
-    setErrors(next);
-    return !next.name && !next.fromEmail && !next.message;
+  const colors = {
+    bg: darkMode ? 'bg-zinc-800/50' : 'bg-zinc-50',
+    title: darkMode ? 'text-amber-200' : 'text-amber-600',
+    text: darkMode ? 'text-zinc-300' : 'text-zinc-700',
+    muted: darkMode ? 'text-zinc-400' : 'text-zinc-600',
+    btn: darkMode
+      ? 'border-zinc-600 text-zinc-200 hover:bg-zinc-800'
+      : 'border-zinc-300 text-zinc-800 hover:bg-zinc-200',
   };
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch {}
+    await navigator.clipboard.writeText(email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
   };
 
   return (
     <section id="contact" className={`min-h-screen flex items-center px-6 py-20 ${colors.bg}`}>
-      <div className="max-w-5xl mx-auto w-full">
-        <div className="text-center mb-10">
-          <h2 className={`text-5xl md:text-7xl font-black mb-6 ${colors.title}`}>GET IN TOUCH</h2>
+      <div className="max-w-4xl mx-auto w-full text-center">
+        <h2 className={`text-5xl md:text-7xl font-black mb-6 ${colors.title}`}>
+          GET IN TOUCH
+        </h2>
 
-          <p className={`text-xl ${colors.text}`}>
-            I’m open to collaboration, internships/co-op opportunities, and coffee chats.
-          </p>
-          <p className={`text-sm mt-2 ${colors.muted}`}>Fastest response: email or scheduling link.</p>
-        </div>
+        <p className={`text-xl ${colors.text}`}>
+          I’m open to collaboration, internships/co-op opportunities, and coffee chats.
+        </p>
+        <p className={`text-sm mt-2 ${colors.muted}`}>
+          Fastest response: email or scheduling link.
+        </p>
 
-        <div className="flex flex-col lg:flex-row gap-4 justify-center items-stretch mb-10">
-          {/* <a
-            href={`mailto:${email}`}
-            className={`flex items-center justify-center gap-2 px-6 py-4 rounded-full text-lg font-semibold transition-all ${colors.btnPrimary}`}
-          >
-            <Mail size={18} />
-            Email Me
-          </a> */}
-
+        <div className="flex flex-col md:flex-row gap-4 justify-center mt-10">
           <button
             onClick={handleCopy}
-            className={`flex items-center justify-center gap-2 px-6 py-4 rounded-full text-lg font-semibold border transition-all ${colors.btnGhost}`}
-            type="button"
+            className={`flex items-center justify-center gap-2 px-6 py-4 rounded-full text-lg font-semibold border transition-all ${colors.btn}`}
           >
             {copied ? <CheckCircle2 size={18} /> : <Copy size={18} />}
             {copied ? 'Copied' : 'Copy Email'}
@@ -83,7 +51,7 @@ export default function Contact({ darkMode }) {
           <a
             href={resumeHref}
             download
-            className={`flex items-center justify-center gap-2 px-6 py-4 rounded-full text-lg font-semibold border transition-all ${colors.btnGhost}`}
+            className={`flex items-center justify-center gap-2 px-6 py-4 rounded-full text-lg font-semibold border transition-all ${colors.btn}`}
           >
             <Download size={18} />
             Download Resume
@@ -93,13 +61,14 @@ export default function Contact({ darkMode }) {
             href={scheduleUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`flex items-center justify-center gap-2 px-6 py-4 rounded-full text-lg font-semibold border transition-all ${colors.btnGhost}`}
+            className={`flex items-center justify-center gap-2 px-6 py-4 rounded-full text-lg font-semibold border transition-all ${colors.btn}`}
           >
             <Calendar size={18} />
             Schedule 15-min Chat
           </a>
         </div>
-        <div className={`text-sm text-center mt-8 ${colors.muted}`}>
+
+        <div className={`text-sm mt-10 ${colors.muted}`}>
           Happy to Connect! :)
         </div>
       </div>
